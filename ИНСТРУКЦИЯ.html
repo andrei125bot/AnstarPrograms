@@ -1,0 +1,617 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Инструкция AnstarPrograms</title><style>
+:root{color-scheme:light dark;--bg:#eef1fb;--ink:#14182b;--mut:#5b6280;--glass:rgba(255,255,255,.66);--line:rgba(255,255,255,.8);--acc:#0a6cf0;--hi:inset 0 1px 0 #fff,inset 0 0 0 .5px rgba(70,90,150,.16);--dp:0 1px 2px rgba(20,30,70,.08),0 18px 36px -20px rgba(20,40,110,.4)}
+@media(prefers-color-scheme:dark){:root{--bg:#0b0e1a;--ink:#f1f3fb;--mut:#9aa3c4;--glass:rgba(34,38,58,.55);--line:rgba(255,255,255,.13);--acc:#4aa0ff;--hi:inset 0 1px 0 rgba(255,255,255,.18);--dp:0 18px 40px -18px #000}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 -apple-system,"Segoe UI",Roboto,sans-serif}
+body::before,body::after{content:"";position:fixed;z-index:-1;border-radius:50%;filter:blur(80px);opacity:.5}
+body::before{width:60vmax;height:60vmax;left:-20vmax;top:-22vmax;background:radial-gradient(circle,#4f8cff,transparent 65%)}
+body::after{width:52vmax;height:52vmax;right:-20vmax;bottom:-20vmax;background:radial-gradient(circle,#b86bf2,transparent 65%)}
+.wrap{max-width:1100px;margin:0 auto;padding:16px;display:grid;grid-template-columns:280px 1fr;gap:18px}
+.g{background:var(--glass);border:1px solid var(--line);border-radius:26px;box-shadow:var(--hi),var(--dp);-webkit-backdrop-filter:blur(26px) saturate(190%);backdrop-filter:blur(26px) saturate(190%)}
+aside{position:sticky;top:16px;align-self:start;max-height:calc(100vh - 32px);overflow:auto;padding:16px}
+aside h1{font-size:1.2rem;margin:0 0 10px}aside input{width:100%;padding:10px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(127,127,127,.12);color:var(--ink);font:inherit;margin-bottom:10px}
+aside a{display:block;padding:7px 10px;border-radius:12px;color:var(--ink);text-decoration:none;font-size:.9rem}aside a:hover,aside a.on{background:rgba(127,127,127,.16)}
+main{padding:10px 30px 40px;min-width:0}main h2{font-size:1.5rem;margin:1.8em 0 .4em;scroll-margin-top:16px}main h2:first-of-type{margin-top:.6em}
+main h1{font-size:2rem}main code{background:rgba(127,127,127,.18);padding:2px 6px;border-radius:7px;font-size:.88em}main pre{background:rgba(127,127,127,.16);padding:14px;border-radius:16px;overflow:auto}main pre code{background:none;padding:0}
+main a{color:var(--acc)}main table{border-collapse:collapse;display:block;overflow:auto}main td,main th{border:1px solid var(--line);padding:6px 10px}
+section.hide{display:none}
+.hb{position:fixed;right:20px;bottom:20px;z-index:30;display:flex;align-items:center;gap:10px;border:0;border-radius:999px;padding:13px 22px 13px 16px;font:600 15px/1 inherit;color:#fff;background:linear-gradient(135deg,#0a6cf0,#7a5af8);box-shadow:0 14px 34px -10px rgba(10,60,200,.75),inset 0 1px 0 rgba(255,255,255,.4);cursor:pointer}
+.hb i{width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.25);display:grid;place-items:center;font-style:normal;font-size:13px}
+.hb:hover{filter:brightness(1.08)}
+.hp{position:fixed;right:20px;bottom:20px;z-index:31;width:min(440px,calc(100vw - 24px));height:min(680px,calc(100vh - 40px));display:none;flex-direction:column;overflow:hidden}
+.hp.open{display:flex;animation:pop .22s ease}@keyframes pop{from{transform:translateY(14px) scale(.98);opacity:0}to{transform:none;opacity:1}}
+.hh{display:flex;align-items:center;gap:10px;padding:14px 14px 12px 18px;border-bottom:1px solid var(--line);background:linear-gradient(135deg,rgba(10,108,240,.16),rgba(122,90,248,.12))}
+.hh b{flex:1;font-size:1.08rem;line-height:1.2}.hh small{display:flex;align-items:center;gap:6px;color:var(--mut);font-weight:400;font-size:.76rem;margin-top:3px}
+.dot{width:8px;height:8px;border-radius:50%;background:#2fb457;display:inline-block}.dot.off{background:#9aa0b4}
+.hh button{border:0;background:rgba(127,127,127,.2);color:var(--ink);height:34px;min-width:34px;padding:0 10px;border-radius:999px;font:600 13px inherit;cursor:pointer}
+.hh button:hover{background:rgba(127,127,127,.32)}
+.hl{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:12px;scroll-behavior:smooth}
+.hm{max-width:94%;padding:11px 15px;border-radius:20px;font-size:.94rem;line-height:1.55;word-wrap:break-word}
+.hm.u{align-self:flex-end;background:linear-gradient(135deg,#0a6cf0,#5a7cf8);color:#fff;border-bottom-right-radius:6px}
+.hm.a{align-self:flex-start;background:rgba(127,127,127,.15);border-bottom-left-radius:6px}
+.hm p{margin:0 0 .55em}.hm p:last-child{margin:0}.hm ol,.hm ul{margin:.3em 0 .5em;padding-left:1.3em}.hm li{margin:.15em 0}
+.hm code{background:rgba(127,127,127,.24);padding:1px 6px;border-radius:6px;font-size:.88em}
+.bar{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;padding-top:9px;border-top:1px solid var(--line)}
+.bar button,.bar a,.hc button{border:1px solid var(--line);background:rgba(127,127,127,.12);color:var(--ink);border-radius:999px;padding:5px 12px;font:inherit;font-size:.8rem;cursor:pointer;text-decoration:none}
+.bar a{background:rgba(10,108,240,.14);color:var(--acc);border-color:transparent}
+.bar button:hover,.bar a:hover,.hc button:hover{filter:brightness(1.12);border-color:var(--acc)}
+.lbl{font-size:.74rem;color:var(--mut);margin-top:8px}
+.typing{display:inline-flex;gap:4px;padding:4px 0}.typing i{width:7px;height:7px;border-radius:50%;background:var(--mut);animation:bl 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}@keyframes bl{0%,60%,100%{opacity:.25;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+.hc{display:flex;gap:6px;padding:0 16px 10px;overflow-x:auto;scrollbar-width:none;flex-shrink:0}.hc::-webkit-scrollbar{display:none}.hc button{white-space:nowrap}
+.hf{display:flex;gap:8px;padding:12px 14px;border-top:1px solid var(--line)}.hf input{flex:1;min-width:0;padding:12px 16px;border-radius:999px;border:1px solid var(--line);background:rgba(127,127,127,.12);color:var(--ink);font:inherit;font-size:16px}
+.hf button{border:0;border-radius:999px;padding:0 20px;background:linear-gradient(135deg,#0a6cf0,#7a5af8);color:#fff;font:600 14px inherit;cursor:pointer}
+.hf button:disabled{opacity:.5;cursor:default}
+.hp button:focus-visible,.hb:focus-visible,.hp input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+mark.hit{background:rgba(255,200,0,.45);color:inherit;border-radius:4px;padding:0 2px}
+section.flash{animation:fl 1.6s ease}@keyframes fl{0%{box-shadow:0 0 0 3px var(--acc)}100%{box-shadow:0 0 0 0 transparent}}
+@media(max-width:820px){.hp{right:8px;bottom:8px;height:calc(100vh - 16px)}}
+@media(prefers-reduced-motion:reduce){.hp.open,.typing i{animation:none}}
+
+@media(max-width:820px){.wrap{grid-template-columns:1fr}aside{position:static;max-height:none}main{padding:6px 18px 30px}}
+</style></head><body><div class="wrap"><aside class="g"><h1>Инструкция</h1><input id="q" type="search" placeholder="Поиск по инструкции" aria-label="Поиск"><nav id="nav"><a href="#1">1. Быстрый старт</a><a href="#2">2. Внешний адрес: туннели и домены</a><a href="#3-anstar3200">3. Панель anstar3200</a><a href="#4-">4. Хин-мир</a><a href="#5">5. РКШ</a><a href="#6-unmet">6. Unmet Диск и Проверка</a><a href="#7-anmed-games">7. Anmed games</a><a href="#8">8. Боты</a><a href="#9">9. Где запускать</a><a href="#10">10. Сборка приложений</a><a href="#11">11. Безопасность, копии, обновления</a><a href="#12-">12. Если что-то не работает</a><a href="#13">13. Ограничения</a></nav></aside>
+<main class="g" id="main"><h1 id="anstar">Инструкция Anstar: запуск, адреса и все проекты</h1>
+<p>Документ описывает всю экосистему целиком: как её запустить, как получить адрес для людей, как пользоваться каждой системой и что делать при сбоях. В конце каждой части сказано, что не проверялось в настоящих условиях.</p>
+<table>
+<thead>
+<tr>
+<th>Проект</th>
+<th>Папка</th>
+<th>Порт</th>
+<th>Что это</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Хин-мир</td>
+<td><code>hin-world</code></td>
+<td>5000 (в Docker и менеджере 8081)</td>
+<td>сайт и приложения про японских хинов: чат, личные сообщения, галерея, лента, магазин, подписки, гонки</td>
+</tr>
+<tr>
+<td>РКШ</td>
+<td><code>rksh</code></td>
+<td>5100 (в Docker и менеджере 8080)</td>
+<td>школьная система: расписание, оценки, домашние задания, чаты</td>
+</tr>
+<tr>
+<td>Unmet Диск</td>
+<td><code>unmet-disk</code></td>
+<td>5200</td>
+<td>удалённый доступ к файлам и экрану устройства</td>
+</tr>
+<tr>
+<td>Проверка</td>
+<td><code>provera</code></td>
+<td>5300</td>
+<td>коды подтверждения и аутентификатор</td>
+</tr>
+<tr>
+<td>Anmed games</td>
+<td><code>termuxgui</code></td>
+<td>5400</td>
+<td>гонки, терминал и диск в одном приложении</td>
+</tr>
+<tr>
+<td>anstar3200</td>
+<td><code>keeper.py</code></td>
+<td>панель 8099</td>
+<td>запускает и охраняет все сайты, даёт им внешние адреса</td>
+</tr>
+<tr>
+<td>Отдельный keeper Anmed games</td>
+<td><code>termuxgui/anmed_keeper.py</code></td>
+<td>5400</td>
+<td>то же, но только для Anmed games</td>
+</tr>
+</tbody>
+</table>
+<p>Всё поставляется одним архивом <code>AnstarPrograms-все-проекты.zip</code>. Нужен только Python 3.12 или новее; сайты написаны на стандартной библиотеке Python, Хин-мир и РКШ дополнительно используют <code>flask</code>, <code>cryptography</code>, <code>requests</code>.</p>
+<hr />
+<h2 id="1">1. Быстрый старт</h2>
+<h3 id="anstar3200">Всё сразу: anstar3200</h3>
+<ol>
+<li>Распакуйте архив. Windows: двойной щелчок по <code>Запуск_anstar3200.bat</code>. Termux, Linux, macOS: <code>python keeper.py</code>.</li>
+<li>anstar3200 запускает все сайты, следит за ними (при сбое перезапускает, пауза между попытками растёт до минуты), поднимает для каждого внешний адрес и пишет адреса в <code>public_urls.txt</code>, журналы в папку <code>logs</code>.</li>
+<li>Откройте панель управления: <code>http://АДРЕС_УСТРОЙСТВА:8099</code> (адреса напечатаны в окне). Вход по умолчанию: логин <code>Anmed</code>, пароль <code>Admin12345</code>. Смените пароль сразу: панель доступна и из интернета.</li>
+<li>Администратор Хин-мира и РКШ по умолчанию: <code>admin</code> / <code>admin12345</code>. Смените в панели запуска.</li>
+</ol>
+<p>Ключи запуска: <code>--only hin</code> (один сайт), <code>--no-tunnel</code> (без внешнего адреса), <code>--plain</code> (простой вывод, если терминал показывает мусор), <code>--tunnel ИМЯ</code> и <code>--choose-tunnel</code> (раздел 2), <code>--install-boot</code> и <code>--remove-boot</code> (автозапуск), <code>--tuzy-login</code> (вход в Tuzy), <code>--disk-code КОД</code> (подключение Unmet Диска), <code>--no-gui</code> (не открывать окно Termux:GUI).</p>
+<h3 id="startpy">Один файл: start.py</h3>
+<p><code>start.py</code> лежит рядом с папками проектов и открывает панель запуска Хин-мира и РКШ (Windows: <code>Запуск.bat</code>). В ней задаются токены ботов, секретная фраза, логин администратора, прокси для Telegram. Настройки хранятся в <code>launcher.json</code>.</p>
+<h3 id="_1">Вручную</h3>
+<p>В папке нужного проекта: <code>python run.py</code>. Хин-мир и РКШ при первом запуске создают администратора и показывают пароль один раз (сохранён в <code>data/run-state.json</code>). Настройки можно писать в файл <code>.env</code> рядом с <code>run.py</code>: <code>PORT=8080</code>, <code>HIN_ADMIN_LOGIN</code>, <code>HIN_ADMIN_PASSWORD</code>, <code>HIN_BOT_TOKEN</code> (для РКШ <code>RKSH_...</code>).</p>
+<p>Если программа закрывается сразу, запустите её из командной строки: ошибка будет видна.</p>
+<h3 id="_2">Помощник в этой инструкции</h3>
+<p>Кнопка «Помощник» в правом нижнем углу HTML-версии. Сначала он ищет ответ в тексте инструкции и показывает ссылки на разделы. В режиме «Онлайн» он дополнительно отправляет вопрос и найденные куски текста на бесплатный текстовый сервис и отвечает на любой вопрос, помня предыдущие реплики. Без интернета или при ошибке сервиса отвечает только по тексту инструкции. Кнопка «Путь от А до Я» ведёт по шагам от скачивания до игры (Назад, Дальше, Подробнее). Если сервис дважды не ответил, Помощник сам переключается в офлайн. Кнопки: готовые вопросы, «Копировать», «Подробнее», «Короче», «Заново», переключатель «Онлайн/Офлайн». Не вводите в него пароли и токены: в онлайн-режиме текст вопроса уходит наружу.</p>
+<hr />
+<h2 id="2">2. Внешний адрес: туннели и домены</h2>
+<p>Чтобы сайт открывался не только в вашей Wi-Fi сети, нужен внешний адрес. anstar3200 и отдельный keeper Anmed games умеют несколько способов.</p>
+<h3 id="_3">Выбор туннеля при запуске</h3>
+<p>При обычном запуске в окне показывается меню: автоматически, Tuzy, Cloudflare, localhost.run, Serveo, Pinggy, ngrok, своя команда, свой домен. Рядом написано, если нужной программы нет. Если ничего не нажать 15 секунд, остаётся прежний выбор.</p>
+<ul>
+<li>Выбор сохраняется в <code>keeper.json</code> (у Anmed games в <code>anmed.json</code>). После выбора программа спросит, показывать ли меню при каждом запуске; ответ «д» оставит меню всегда.</li>
+<li><code>--tunnel serveo</code> (или <code>pinggy</code>, <code>ngrok</code>, <code>cloudflared</code>, <code>ssh</code>, <code>tuzi</code>, <code>custom</code>, <code>domain</code>) выбирает способ без вопросов. <code>--choose-tunnel</code> показывает меню снова. С <code>--plain</code> (автозапуск) меню не появляется, берётся сохранённый выбор.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Способ</th>
+<th>Что нужно</th>
+<th>Адрес</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tuzy</td>
+<td>программа <code>tuzy</code>, один раз <code>tuzy login</code></td>
+<td>постоянный, вида <code>имя.tuzy.dev</code></td>
+</tr>
+<tr>
+<td>Cloudflare</td>
+<td>программа <code>cloudflared</code></td>
+<td>временный <code>trycloudflare.com</code></td>
+</tr>
+<tr>
+<td>localhost.run</td>
+<td>только <code>ssh</code></td>
+<td>временный <code>lhr.life</code></td>
+</tr>
+<tr>
+<td>Serveo</td>
+<td>только <code>ssh</code></td>
+<td>временный <code>serveo.net</code></td>
+</tr>
+<tr>
+<td>Pinggy</td>
+<td>только <code>ssh</code></td>
+<td>временный <code>pinggy.link</code></td>
+</tr>
+<tr>
+<td>ngrok</td>
+<td>программа <code>ngrok</code> и вход <code>ngrok config add-authtoken ТОКЕН</code></td>
+<td>адрес <code>ngrok-free.app</code></td>
+</tr>
+<tr>
+<td>Своя команда</td>
+<td>любая программа туннеля, в команде <code>{port}</code> заменяется портом</td>
+<td>берётся из её вывода</td>
+</tr>
+<tr>
+<td>Свой домен</td>
+<td>домен уже ведёт на устройство (DNS и проброс порта на вас)</td>
+<td>ваш домен; для нескольких сайтов шаблон <code>{id}.example.ru</code></td>
+</tr>
+</tbody>
+</table>
+<p>В режиме «автоматически» keeper пробует доступные способы по очереди и меняет способ, если за минуту адрес не получен. Если связь оборвалась, туннель поднимается заново.</p>
+<h3 id="tuzy">Tuzy: постоянные адреса</h3>
+<ol>
+<li>Один раз запустите <code>Настроить_Tuzy.bat</code> (Windows) или <code>sh Настроить_Tuzy.sh</code> (Termux): выполнится <code>tuzy login</code> и займутся имена.</li>
+<li>anstar3200 сам поднимает туннели командой <code>tuzy http ПОРТ --name ИМЯ</code> (команду можно изменить в панели, вкладка «Адрес»):</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Адрес</th>
+<th>Что</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>hin.tuzy.dev</td>
+<td>Хин-мир</td>
+</tr>
+<tr>
+<td>rcsh.tuzy.dev</td>
+<td>РКШ</td>
+</tr>
+<tr>
+<td>diskum.tuzy.dev</td>
+<td>Unmet Диск</td>
+</tr>
+<tr>
+<td>provera.tuzy.dev</td>
+<td>Проверка</td>
+</tr>
+<tr>
+<td>termuxgui.tuzy.dev</td>
+<td>Anmed games (имя придуманное; если занято, поменяйте в панели)</td>
+</tr>
+<tr>
+<td>anmed.tuzy.dev</td>
+<td>панель управления</td>
+</tr>
+</tbody>
+</table>
+<ol start="3">
+<li>«Только Тузи»: в панели у проекта включите этот режим; пока выключен переключатель «Запасные туннели, если Тузи не работает», keeper не переходит на другие туннели и адрес остаётся одним.</li>
+</ol>
+<h3 id="_4">Постоянный домен без пересборки приложений</h3>
+<p>Приложения открывают тот адрес, который им отдаёт сервер, поэтому домен меняется одной строкой в <code>keeper.json</code>, в блоке проекта:</p>
+<ol>
+<li>Свой домен и именной туннель Cloudflare: <code>"domain": "https://hin.ваш-домен.ru", "cloudflared_token": "ТОКЕН"</code> (токен из Zero Trust, Networks, Tunnels). Нужен <code>cloudflared</code>.</li>
+<li>Бесплатный статический адрес ngrok: <code>"domain": "https://имя.ngrok-free.app", "ngrok_token": "ТОКЕН"</code>.</li>
+<li>Домен уже ведёт на ваш сервер: только <code>"domain": "https://адрес"</code>, туннель не запускается.</li>
+</ol>
+<p>Если домен задан, но не отвечает, keeper временно использует обычный туннель, а сайт ведёт людей на рабочий адрес.</p>
+<h3 id="_5">Смена адреса</h3>
+<ul>
+<li>anstar3200 записывает текущий внешний адрес сайту; страница на старом адресе тихо переходит на новый (вход на новом адресе нужно выполнить заново). Это работает, пока старый адрес жив.</li>
+<li><code>rotate_minutes</code> в <code>keeper.json</code> (например <code>360</code>) включает плавный переезд: второй туннель поднимается заранее, сайту сообщается новый адрес, через <code>handoff_seconds</code> (по умолчанию 120) старый закрывается.</li>
+<li>Новый адрес можно получать в Telegram: впишите токен бота и чат в настройки (<code>notify_tg_token</code>, <code>notify_tg_chat</code>).</li>
+<li>Поисковики индексируют только постоянный адрес. Хин-мир сам отдаёт <code>robots.txt</code>, <code>sitemap.xml</code>, описание для ссылок и открытые страницы <code>/o-porode</code>, <code>/uhod</code>. Код подтверждения Google и Яндекса кладётся в настройки <code>seo_google</code>, <code>seo_yandex</code> (админка) или в <code>HIN_GOOGLE_VERIFY</code>, <code>HIN_YANDEX_VERIFY</code>.</li>
+</ul>
+<h3 id="anstar3200_1">Без anstar3200</h3>
+<ul>
+<li>Cloudflare вручную: <code>cloudflared tunnel --url http://localhost:ПОРТ</code>.</li>
+<li>ssh: <code>ssh -R 80:localhost:ПОРТ nokey@localhost.run</code>.</li>
+<li>Tailscale: поставьте на сервер и на устройства, адрес постоянный, но Tailscale нужен на каждом.</li>
+<li>Если Cloudflare недоступен у оператора (ошибка «failed to parse quick Tunnel ID»), используйте ssh-способы или VPN.</li>
+</ul>
+<p><strong>Не проверено:</strong> с настоящими серверами Serveo, Pinggy и ngrok я не соединялся (в моей среде нет доступа); проверены разбор адресов из вывода программ, сборка команд и меню запуска.</p>
+<h3 id="bat-">Автоматическая докачка в bat-файлах</h3>
+<p><code>Запуск.bat</code> и <code>Запуск_anstar3200.bat</code> сначала вызывают <code>Подготовка.bat</code>. Он: ставит Python через winget, если его нет (после установки перезапустите файл); скачивает <code>cloudflared.exe</code> в папку <code>tools</code>, если его нет; если нет <code>keeper.py</code>, скачивает архив проекта по ссылке из файла <code>источник.txt</code> (одна строка: прямая ссылка на zip). Нужен интернет. <code>ssh</code> для Serveo, Pinggy и localhost.run встроен в Windows 10 и новее.</p>
+<h3 id="_6">Инструкция в панели</h3>
+<p>В панели anstar3200 вверху есть ссылка «Инструкция»: она открывает <code>ИНСТРУКЦИЯ.html</code> (файл должен лежать рядом с <code>keeper.py</code>) только вошедшему администратору.</p>
+<h3 id="vpn">Туннели без VPN</h3>
+<p>Какой туннель работает без VPN, зависит от вашего провайдера и меняется. Проверенного списка для вашей сети у меня нет. Практично: в меню выбора туннеля по очереди попробуйте SSH-способы (Serveo, Pinggy, localhost.run), затем Cloudflare, затем Tuzy, и оставьте тот, что дал адрес. Самый надёжный вариант без сторонних сервисов: свой домен и прямой проброс портов (раздел 2).</p>
+<hr />
+<h2 id="3-anstar3200">3. Панель anstar3200</h2>
+<ul>
+<li>Адрес <code>http://АДРЕС_УСТРОЙСТВА:8099</code> из той же сети; у панели есть и внешний адрес Tuzy, поэтому пароль обязательно смените. С любого устройства можно войти по логину и паролю; во вкладке «Ещё» виден список устройств, любое можно отключить.</li>
+<li>Вкладки: сайты (запуск, остановка, перезапуск, адреса, события), «Адрес» (имя в Tuzy, домен, токены), «Портал», «Облако», «Ещё» (устройства, удалённый доступ, смена пароля). Загрузка файлов в папку <code>данные/</code> ограничена параметром <code>max_upload_mb</code>.</li>
+<li><strong>Портал администратора.</strong> Вкладка «Портал»: карточки Хин-мира, Anmed games, Unmet Диска и Проверки (РКШ не входит). Кнопка «Войти в админку» выдаёт одноразовый пропуск на 90 секунд и открывает админку сайта уже с входом; рядом запуск, перезапуск, стоп. Пропуск подписан общим ключом устройства (<code>~/.anstar/sso.key</code> или <code>ANSTAR_SSO_KEY</code>), годится для одного сайта и один раз. Хин-мир при этом входит под первым администратором, минуя его двухфакторную защиту: доступ к панели равен доступу к администрированию, берегите пароль панели. Если сайты работают на разных устройствах, положите одинаковый ключ на каждое.</li>
+<li><strong>Облако.</strong> Гость из РКШ видит только свою папку с ограничением объёма (по умолчанию 5 ГБ, <code>cloud_quota_mb</code>) и не управляет сайтами; администратор видит всё.</li>
+<li><strong>Удалённый доступ.</strong> «Ещё», «Удалённый доступ»: добавьте папку устройства (например <code>/sdcard/Download</code>), выберите права записи и удаления; папка появится в Облаке. В Termux сначала выполните <code>termux-setup-storage</code>.</li>
+<li><strong>Один аккаунт.</strong> В профиле РКШ кнопки «Открыть Хин-мир» и «Открыть Облако» входят без нового пароля (в Хин-мире создаётся аккаунт с логином из РКШ; обратно нельзя). Адреса подставляет anstar3200; без него задайте <code>ANSTAR_HIN_URL</code>, <code>ANSTAR_CLOUD_URL</code>.</li>
+<li><strong>Автозапуск:</strong> <code>python keeper.py --install-boot</code> (Termux:Boot, папка автозагрузки Windows, вход в систему на Linux и macOS), <code>--remove-boot</code> выключает. На Windows есть <code>Автозапуск_Включить.bat</code> и <code>Автозапуск_Выключить.bat</code>.</li>
+<li><strong>Termux:GUI.</strong> Если установлены приложение Termux:GUI и пакет <code>pip install termuxgui</code>, anstar3200 открывает окно со статусами; иначе работает в терминале. Кракозябры в Termux: запустите с <code>--plain</code>, ошибки смотрите в <code>logs/keeper.log</code>.</li>
+<li><strong>Сон телефона.</strong> Блокировка сна включается сама (<code>termux-wake-lock</code>), но отключите для Termux экономию батареи и подключите зарядку.</li>
+<li><strong>Unmet Диск из anstar3200.</strong> Он сам запускает сервер диска и программу устройства на этом же компьютере. Один раз: на сайте диска вкладка «Код», затем <code>python keeper.py --disk-code XXXX-XXXX</code>.</li>
+<li>Версия прошивки видна в панели, список обновляется раз в 10 секунд только при изменениях. Обновить всю систему можно из панели загрузкой целого архива.</li>
+</ul>
+<h3 id="termuxgui">Окно Termux:GUI</h3>
+<p>На телефоне anstar3200 открывает своё окно (приложение Termux:GUI и <code>pip install termuxgui</code>). В нём: сводка «Работает N из M», карточка каждого сайта с цветом состояния и адресом; кнопки «Открыть», «Копировать» (копирует адрес, нужен Termux:API), «Перезапустить», «Новый адрес», «Стоп/Запустить»; «Открыть панель», «Копировать адрес панели», «Остановить все сайты»; лента последних событий. Без этих приложений anstar3200 работает в терминале. Окно проверено на имитации библиотеки, на самом телефоне не проверялось.</p>
+<hr />
+<h2 id="4-">4. Хин-мир</h2>
+<p><strong>Вход и админка.</strong> Адрес сайта, админка <code>/admin</code>. Вкладки: фото на проверку, видео, пользователи, жалобы, слова, копия, контент, магазин, товары, подписки, сайт.</p>
+<p><strong>Контент.</strong> Вкладка «Контент»: вопросы викторины, тексты «О породе» и «Уход», числа (монеты при регистрации, ежедневный бонус, награда за ответ, цены подписок, скидки, бонус приглашения, цена монеты в копейках). Вкладка «Магазин»: подарки (цены, названия, иконки).</p>
+<p><strong>Пользователю доступно бесплатно:</strong> общий чат, личные сообщения (блокировка человека), профиль питомца, ежедневный бонус с серией, галерея, лента, викторина, подарки за монеты, 2 истории в сутки, дневник питомцев (до 10, вес с графиком, напоминания о прививках), быстрый поиск (лупа, <code>/</code> или Ctrl+K), помощник, гонки.</p>
+<p><strong>Подписки и монеты.</strong>
+- Два уровня: «Премиум» и «Премиум Про» на 1, 3 и 12 месяцев со скидкой за длинный срок. Оплачиваются монетами; цены меняются в админке.
+- Премиум: свой значок рядом с именем, видео в галерее и ленте (MP4 или WEBM до 20 МБ после проверки админом), до 20 историй в сутки, свои каналы и закрытые чаты (до 5), редкие реакции и стикеры «Мацури». «Про»: до 100 историй и до 20 каналов и чатов. Закончилась подписка: значок и возможности пропадают, каналы остаются. Администратору всё доступно бесплатно.
+- Автопродление за час до конца, если хватает монет. Подарок подписки по имени. Промокоды (вкладка «Подписки»): монеты или дни, лимит и срок, один раз на человека. Приглашения: ссылка <code>адрес/?ref=КОД</code>, бонус обоим (по умолчанию 30 монет, не больше 50 друзей).
+- Монеты покупаются Telegram Stars (<code>/stars</code> в боте; пакеты <code>STAR_PACKS</code> в <code>server/config.py</code>) или через платёжного провайдера бота. Страница «Курс» показывает цену монеты в рублях и звёздах. Другой способ оплаты: заявка на странице донатов, зачисление вручную. Администратору всё бесплатно.
+- Донаты авторам: семь ступеней (Лапка, Косточка, Миска, Сакура, Хин, Звезда, Созвездие), «Звёзды Хин-мира».</p>
+<p><strong>Общение.</strong>
+- Голосовые сообщения (до минуты), звонки и видеозвонки, кружки (видео до 60 секунд), файлы до 25 МБ (исполняемые запрещены). Микрофон и камера работают только по https или на localhost; через Tuzy https есть. Звонок идёт напрямую (WebRTC); в строгих сетях может понадобиться TURN-сервер.
+- Лента видео, истории на 24 часа, стикер-паки, личный чат: страница «Личный чат» создаёт чат, показывает код шифрования один раз, вы скачиваете <code>chat_server.py</code> и запускаете у себя.
+- Двухфакторная защита: «Профиль», «Двухфакторная защита» (Google Authenticator, Aegis, 2FAS), шесть резервных кодов. Сохраните их: без них вход невозможен.
+- Привязка Telegram: «Получить код» в профиле, боту <code>/link КОД</code>, затем кнопка «Отправить мой номер». Хранится хеш номера и маска, один номер на один аккаунт.</p>
+<p><strong>Модерация.</strong> Запрещённые слова (список на вкладке «Слова», вставки букв и пробелов тоже ловятся), ссылки блокируются, три нарушения за 10 минут дают мут на 10 минут. Жалобы: три разных жалобы скрывают сообщение; в «Жалобах» доступны «отклонить», «удалить», «удалить и мут на час», «забанить»; все действия в журнале. Фото публикуются после одобрения. Это списки слов, а не замена человеку.</p>
+<p><strong>Товары.</strong> Раздел «Товары»: корзина и заявка со способом связи, оплата при личном обращении; товары и заявки правятся на вкладке «Товары».</p>
+<p><strong>Помощник.</strong> Кнопка на каждой странице: исправляет опечатки, ищет в справочнике сайта (41 тема об уходе), русской Википедии и других сайтах, не ходит во внутреннюю сеть; предлагает кнопки действий из заданной таблицы. Дополнительно формулировка ответа может браться у бесплатных текстовых сервисов без ключей; если они недоступны, ответ собирается из справочника. Свои сервисы: <code>HELPER_URL</code>, <code>HELPER_KEY</code>, <code>HELPER_MODEL</code>, <code>HELPER_SEARX</code>; отключить интернет-поиск: <code>HELPER_WEB=0</code>. Это справочная информация, не замена ветеринара.</p>
+<p><strong>Оформление.</strong> Стиль «жидкое стекло» с преломлением фона, красный акцент и печать «хин»; светлая и тёмная тема, шесть живых фонов, акцент и название сайта (профиль и вкладка «Сайт»). Картинки нарисованы как SVG. Если виден старый дизайн, это кэш: внизу страницы написан номер сборки, он должен совпадать с номером в панели запуска; обновите с очисткой кэша (Ctrl+F5), для значка на экране удалите его и добавьте заново, запускайте именно новую папку.</p>
+<p><strong>Гонки в Хин-мире.</strong> Раздел «Гонки» (<code>#/race</code>), гараж (<code>#/garage</code>), общая таблица рекордов. Игра та же, что в Anmed games, но без магазина, сохранений и онлайна; переносится скриптом <code>termuxgui/tools/sync_race.py</code>.</p>
+<hr />
+<h2 id="5">5. РКШ</h2>
+<ol>
+<li>Войдите администратором и создайте классы, предметы, учителей и учеников. Самостоятельной регистрации нет, и это сделано намеренно.</li>
+<li>Назначьте учителям классы и предметы, заполните расписание. Звонки у каждого класса свои (Расписание, карточка «Звонки этого класса», до 8 уроков).</li>
+<li>Единый вход в браузере: на главной одна форма, раздел открывается по роли (<code>/student</code>, <code>/teacher</code>, <code>/admin</code> тоже работают). Приложения не обязательны; сайт можно добавить на главный экран.</li>
+<li>Есть события и объявления, опросы, посещаемость, фокус-режим ученика, чаты с классом и учителями.</li>
+<li>Бот нужен только для входа и уведомлений, аккаунтов он не создаёт. Карта сайта содержит только страницу входа.</li>
+<li>Перед работой с настоящими детьми проверьте требования закона о персональных данных (152-ФЗ): согласие родителей, место хранения данных. Это вопрос к юристу.</li>
+</ol>
+<hr />
+<h2 id="6-unmet">6. Unmet Диск и Проверка</h2>
+<p><strong>Unmet Диск</strong> (<code>unmet-disk</code>): сервер-посредник <code>hub.py</code>, программа устройства <code>agent.py</code>, сайт устройства <code>/device</code>, сайт просмотра <code>/view</code>. Запуск сервера: <code>Запуск_Сервер.bat</code> или <code>bash termux_hub.sh</code>; устройство: <code>Запуск_Устройство.bat</code> или <code>bash termux_agent.sh АДРЕС</code>. Подключение по коду: на сайте просмотра вкладка «Код» выдаёт одноразовый код XXXX-XXXX на 10 минут. Показ экрана и управление работают только на Windows, если устройство запущено с <code>--screen</code> и <code>--control</code>. Сервер нужен как посредник: без него устройства из разных сетей не найдут друг друга.</p>
+<p><strong>Проверка</strong> (<code>provera</code>): коды подтверждения приходят на адрес из её настроек, аутентификатор показывает одноразовые коды с обратным отсчётом. На вкладке «Ещё» привяжите сайты-источники, включите шифрование ключом и смените пароль. Хин-мир (код привязки Telegram), РКШ (временный пароль) и Unmet Диск (код устройства) сами отправляют код в «Проверку», если она запущена рядом. Подробности в <code>provera/README.md</code>.</p>
+<hr />
+<h2 id="7-anmed-games">7. Anmed games</h2>
+<p>Запуск: <code>bash termuxgui/start.sh</code> (Termux, Linux) или <code>Запуск.bat</code>, затем <code>http://localhost:5400</code>; с телефона в той же сети <code>http://АДРЕС_КОМПЬЮТЕРА:5400</code>. Сервер на чистом Python, внешние пакеты не нужны. Свои файлы кладите в <code>termuxgui/data/files/НОМЕР/</code>; они видны в разделе «Диск», в терминале это <code>~</code>. Терминал выполняет команды Linux (ls, cd, cat, grep, find, cp, mv, rm, mkdir, tree, du и другие, с конвейером) только внутри вашей папки.</p>
+<h3 id="_7">Меню и режимы</h3>
+<p>Заставка, затем меню: Играть, Выбрать уровень, Режим, Онлайн, Гараж, Редактор уровней, Рекорды, Магазин, Поддержать, Звук, Выйти. Режимы: заезд на 2400 м против соперника и бесконечная трасса с тремя жизнями. Экран можно установить как приложение (кнопка со стрелкой внизу справа; нужен https или localhost).</p>
+<h3 id="_8">Управление</h3>
+<p>Слева джойстик руля, справа педали «Газ» и «Тормоз», кнопки «Дрифт», «Нитро» и «Прицел» (появляется, когда подобрано оружие; на узких экранах кнопки не пропадают). Клавиатура: A и D или стрелки (руль), W (газ), S (тормоз), пробел или Shift (нитро), F (оружие), ручник и дрифт на отдельных клавишах. <strong>Автогаз</strong> включён по умолчанию (переключается в паузе): машина едет сразу, тормоз и ручник его отменяют.</p>
+<h3 id="_9">Нитро, оружие, энергия</h3>
+<ul>
+<li>Подсказки по ходу заезда: от старта до финиша (руль, косточки, нитро, трамплин, разрыв, препятствия, оружие, финиш). Каждая показывается один раз, кнопки «Понятно» и «Отключить». В паузе кнопка «Подсказки: вкл/выкл» (при включении показываются снова).</li>
+<li>Серия: косточки и бантики, подобранные подряд в пределах 4 секунд, увеличивают множитель очков до x5. Столкновение сбрасывает серию.</li>
+<li>Нитро тратится, пока зажата кнопка, и восстанавливается примерно через секунду; бантики добавляют заряд.</li>
+<li>Автомат на дороге бывает трёх видов (цвет подсказывает вид): бластер, ракета (2 заряда, медленная, сильнее сбивает и замедляет, ломает даже валуны), веер (три заряда по трём линиям). На машине появляется турель. Шкала энергии под нитро показывает заряды и прогресс восстановления: в одиночной игре заряд возвращается раз в 9 секунд, косточки (три на заряд) тоже пополняют. В онлайне вид оружия виден только у стреляющего: сервер считает любой выстрел обычным и сам возвращает заряды.</li>
+</ul>
+<h3 id="_10">Трассы, темы, редакторы</h3>
+<ul>
+<li>Шестнадцать готовых трасс: Слалом, Прыжки, Каменная долина, Ворота, Гонка дня, Закатный серпантин, Неоновая ночь, Ледник, Дюны, Марафон, Горный перевал, Ночные мосты, Каньон, Зигзаг, Трамплин-парк, Круг чемпионов. Лежат в <code>static/game/presets.js</code>, пересборка <code>python3 termuxgui/tools/make_presets.py</code>; удалить их нельзя.</li>
+<li>Темы: день, закат, ночь, зима, пустыня.</li>
+<li>Редактор уровней (<code>/editor</code>): участки (прямая, трамплин, повороты, серпантин, шпилька, обрыв, мост, разрыв), длина и направление, тема. 3D-редактор (<code>/editor3d</code>): свободная камера (правая кнопка мыши, W A S D, Q и E, Shift, колесо; на телефоне кнопки), блоки, цилиндры, шары, конусы, трамплины; объекты задаются в координатах трассы и идут вместе с поворотами, выше 1,5 м под ними можно проехать. Трассы игроков видны всем; модератор может скрыть трассу.</li>
+<li>Гараж: машина, масть хина, ник, бандана, шляпа, фото вашего хина (обрезается в квадрат, проверяется сервером, метаданные вырезаются).</li>
+</ul>
+<h3 id="_11">Если игра тормозит</h3>
+<p>Игра сама подбирает качество: при низкой частоте кадров снижает разрешение, затем плотность домов и деревьев и дальность прорисовки, а при запасе производительности возвращает всё обратно. Дальние участки трассы не рисуются. Принудительно: в паузе нажмите «Графика» и выберите «Низкое». На телефоне закройте лишние вкладки. Если на новом компьютере всё равно медленно, проверьте, что в браузере включено аппаратное ускорение (в настройках браузера, раздел «Система»).</p>
+<h3 id="_12">Сохранения, магазин, баланс</h3>
+<p>Монеты и улучшения хранятся на сервере в аккаунте; награду считает сервер. Магазин: улучшения нитро (три уровня). Весь баланс в одном файле <code>termuxgui/static/config.json</code> (нитро, оружие, цены, награды, правила онлайна); после правки перезапустите сервер. Удаление аккаунта (профиль) стирает профиль, рекорды и файлы.</p>
+<h3 id="_13">Онлайн и голос</h3>
+<p>Быстрая дуэль 1 на 1 или комната по коду на 2 до 4 игроков; заезд стартует, когда нажали «Готов» все; трасса одна для всех (хозяин выбирает свою в лобби). Связь переживает обрыв (место в комнате держится 20 секунд). В комнате есть голосовой чат (WebRTC): «Включить голосовой чат», кнопка микрофона в заезде, режим «по клавише V». Нужен https или localhost; за строгим роутером может потребоваться TURN (переменная <code>TG_ICE</code>).</p>
+<h3 id="_14">Модерация и бан</h3>
+<ul>
+<li>Страница <code>/admin</code> (вход логином и паролем администратора Хин-мира; адрес Хин-мира в <code>HIN_URL</code>): игроки, бан с причиной и сроком, разбан, сброс ника и фото, наблюдение за комнатами («Наблюдать»: схема трассы и вид сверху, игроки не видят администратора), заявки на донат.</li>
+<li><strong>Проверки вместо блокировки.</strong> Автоматическая блокировка и исключение отсутствуют. Любой заезд (в комнате, одиночный, вне комнаты) сохраняется. Если он подозрителен (слишком быстрое время, скорость выше предела, скачки позиции, нет данных заезда), он попадает во вкладку «Проверки»: отметить как норму, удалить рекорд или забанить. Одиночные заезды проверяются по записи пути, которую игра отправляет с результатом.</li>
+<li>Забаненный игрок видит экран с причиной и сроком и кнопкой выхода; в онлайн-комнате страница перезагружается и показывает тот же экран.</li>
+<li>Донат: платёжной системы нет; игрок создаёт заявку и получает код AG-XXXXXX, переводит деньги по вашим реквизитам с кодом в комментарии, администратор подтверждает во вкладке «Донаты». Текст и реквизиты в <code>anmed.json</code>.</li>
+</ul>
+<h3 id="lego">Пульт Lego</h3>
+<p>Плитка «Пульт Lego» (<code>/lego</code>). Подходят Boost Move Hub, City Hub, Technic Hub, Technic Large Hub. Руление: джойстик, клавиши, геймпад; режимы джойстик, танк, машина с рулём; плавный разгон, автостоп перед препятствием, запись и воспроизведение маршрутов, эффекты светодиода, профили, предупреждение о батарее. Датчики включаются сами и показывают расшифрованные значения (цвет, расстояние, наклон), светодиод хаба может повторять цвет датчика. Нужен Chrome или Edge (Android, Windows, macOS, Linux), https или localhost; в Safari и на iPhone Bluetooth недоступен.</p>
+<h3 id="keeper">Отдельный keeper</h3>
+<p><code>termuxgui/anmed_keeper.py</code> держит только Anmed games и туннель (Windows <code>Запуск_Anmed.bat</code>, Termux и Linux <code>bash termuxgui/start_anmed.sh</code>). Выбор туннеля описан в разделе 2. Адрес в <code>termuxgui/public_url.txt</code> и по <code>python3 anmed_keeper.py --status</code>. Настройки в <code>termuxgui/anmed.json</code>: порт, порядок туннелей, имя Tuzy, <code>tunnel_choice</code>, <code>tunnel_cmd</code>, <code>domain_url</code>, <code>ngrok_token</code>, текст и ссылка доната, цель сбора, ссылка Хин-мира. Автозапуск: <code>--install-boot</code>, <code>--remove-boot</code>; без туннеля: <code>--no-tunnel</code>; журналы в <code>termuxgui/logs</code>.</p>
+<h3 id="_15">Проверки и лицензия</h3>
+<p>Тесты: <code>python3 termuxgui/tests/test_termuxgui.py</code>, <code>test_online.py</code>, <code>test_admin.py</code>, <code>test_extras2.py</code>, <code>node termuxgui/tests/test_levels.mjs</code>, <code>test_combat.mjs</code>, <code>test_lego.mjs</code>. Модели машин по лицензии CC BY 4.0: Jorma Rysky ("Low Poly Sports Car") и olliej08 ("Low poly car :)"); ссылки в окне «О моделях» в гараже и в <code>termuxgui/static/models/CREDITS.txt</code>.</p>
+<h3 id="unity">Про Unity</h3>
+<p>Игру на Unity собрать в этой среде нельзя: нет редактора Unity, лицензии и доступа к загрузке. Игра работает на собственном WebGL-движке и открывается на сайте.</p>
+<p><strong>Не проверено:</strong> игра проверялась в Chrome без видеокарты (низкая частота кадров), не на настоящем телефоне и не с реальными игроками по интернету; голос проверен между окнами одного браузера; с настоящими хабами Lego я не работал (протокол и датчики проверены тестом и подставным хабом, номера режимов у отдельных датчиков и прошивок могут отличаться); туннели проверены на подставной команде.</p>
+<h3 id="lego_1">Программы для Lego</h3>
+<p>В «Пульте Lego» (<code>/lego</code>) есть карточка «Программа». Пишите команды по одной в строке; блоки закрываются словом «конец», комментарий начинается с <code>#</code>. Команды: <code>ехать 60 1.5</code>, <code>назад</code>, <code>влево</code>, <code>вправо</code> (мощность и секунды), <code>стоп</code>, <code>мотор A 50 2</code> (порт, мощность, секунды), <code>градусы A 90 50</code>, <code>ждать 1</code>, <code>цвет красный</code> или <code>цвет 255 0 0</code>, <code>повтори 4</code>, <code>всегда</code>, <code>если расстояние &lt; 4</code> с веткой <code>иначе</code>, <code>если цвет = красный</code>, <code>пока расстояние &gt; 4</code>. Для условий нужен датчик цвета и расстояния Boost. Левый и правый моторы берутся из блока «Руление». Есть кнопки-заготовки, готовые примеры (квадрат, объезд препятствия, светофор, танцы), проверка ошибок по строкам и защита от бесконечных циклов. Проверено на имитации хаба, на настоящем Lego не проверялось.</p>
+<h3 id="anstar-os-lego">Anstar OS: система для телефона, ТВ, компьютера, пульта Lego и электронных книг</h3>
+<p>Сама система называется Anstar OS. Красивое главное меню внутри неё называется Горницей.</p>
+<p>Anstar OS это отдельный сайт в папке <code>lego</code>. Он запускается вместе со всеми сайтами в anstar3200, ничего отдельно запускать не нужно. Адрес на этом устройстве <code>http://127.0.0.1:5500</code>, снаружи <code>https://lego.tuzy.dev</code> (имя нужно создать в вашем аккаунте Тузи так же, как остальные; в панели его можно поменять). Через https Bluetooth в Chrome работает, поэтому хаб лучше подключать именно с этого адреса.</p>
+<p><strong>Меню как в телевизоре.</strong> Плитки листаются стрелками клавиатуры, кнопками пульта или касанием. «Выбор» открывает плитку, «Назад» возвращает, «Домой» открывает главный экран. В меню пульт только листает, хаб стоит. Хаб едет только на экране «Управление».</p>
+<p><strong>Живое меню.</strong> В режиме «Дом» фон плывёт, над печью летят искры, плитки появляются по одной, поблёскивают и слегка наклоняются к указателю, вверху бегущий узор и часы с подсказками. В режимах «Книга» и «Экономный» всё неподвижно; анимация отключается и если в системе включено «уменьшить движение».</p>
+<p><strong>Пульт по умолчанию.</strong> В меню: левый плюс вверх, левый минус вниз, правый минус влево, правый плюс вправо, левая красная выбирает, правая красная назад, зелёная домой. В «Управлении»: плюс вперёд, минус назад, правые кнопки поворачивают, красные стоп, зелёная домой. В «Видео»: плюс и минус слева громкость, справа перемотка, левая красная пауза. Всё меняется в редакторе.</p>
+<p><strong>Программы.</strong> Управление (движение, скорость, цвет огня на хабе и на датчике, ящик на третьем моторе, режим «Рука рядом: едет», подключение хаба и пульта), Видео, Модули, Установка, Помощник, Часы и лета (дата по старому счёту, год от сотворения мира), Изба, Помощь (разделы и проверка устройства), Памятка (записи), Настройки. Кнопки действий хаба (свет, ящик, стоп) можно выносить прямо в главное меню.</p>
+<p><strong>Видео.</strong> Плитка «Видео»: YouTube, VK Видео и Рутуб открываются отдельной вкладкой, а ролик по ссылке можно смотреть прямо в Anstar OS. Для YouTube пультом Lego (и кнопками на экране) работают пауза, перемотка на 10 секунд, громкость и «без звука». VK Видео и Рутуб в Anstar OS только воспроизводятся: их плееры так не управляются. Другие сайты открываются во вкладке браузера, и пульт Lego ими управлять не может.</p>
+<p><strong>Установка.</strong> Плитка «Установка»: кнопка «Установить как приложение» ставит Anstar OS на телефон или компьютер (Chrome, Edge; на iPhone через «Поделиться»). Установленная Anstar OS открывается без адресной строки, помнит оболочку для работы без сети и подключается к хабу и пульту. Здесь же каталог (YouTube, VK Видео, Рутуб, Яндекс, Википедия, новости): после входа по пин-коду любой пункт добавляется кнопкой в меню.</p>
+<p><strong>Модули.</strong> Плитка «Модули»: подключение хаба Lego Boost и пульта, а также любых Bluetooth-модулей, в том числе Apitor. Для каждого модуля создаётся профиль: сервис, характеристика записи, при желании характеристика уведомлений и кнопки с байтами (при нажатии и при отпускании; роли «вперёд», «назад», «влево», «вправо», «стоп»). Сканер Bluetooth показывает доступные сервисы и характеристики. Кнопка «Пульт Lego ведёт этот модуль» отправляет движения от пульта Lego выбранному модулю. Профили хранятся в браузере устройства. Команды Apitor производитель не публикует, поэтому готового набора нет: их нужно найти (журнал Bluetooth телефона, сканер) и вписать в профиль.</p>
+<p><strong>Вход и редактор.</strong> Плитка «Вход», пин-код 2204. В редакторе можно добавлять, переименовывать, прятать, переставлять и убирать кнопки, выбирать для них букву и цвет, назначать программу, ссылку или действие хаба, менять раскладку пульта и сам пин-код. Всё хранится на сервере в <code>lego/data/config.json</code>, пин-код там записан в виде хеша. После пяти ошибок вход закрывается на пять минут. Если пин-код забыт, удалите <code>config.json</code> в <code>lego/data</code> и перезапустите сайт.</p>
+<p><strong>Режимы.</strong> «Дом» самый красивый. «Книга» чёрно-белая, без анимации и с крупным шрифтом, для электронных книг; включается сама, если браузер сообщает о чёрно-белом экране или это Kindle, Kobo, Boox и подобные. «Экономный» тёмный и простой. Режим переключается значком справа в шапке. Bluetooth в браузерах электронных книг обычно недоступен: меню, часы, памятка и помощник работают, а хаб подключают с телефона.</p>
+<p><strong>Помощник и голос.</strong> Отвечает по памятке сам, а при выходе сервера в интернет через бесплатные текстовые сервисы может ответить на любой вопрос; если сервисы не отвечают, остаётся ответ из памятки с честной пометкой. Голос это озвучка браузера устройства (русский голос должен быть установлен), ввод вопроса голосом есть в Chrome.</p>
+<p><strong>Что не проверено.</strong> Хаб, пульт и модули на настоящих устройствах (подключение проверено на имитации Bluetooth), Apitor (готовых команд нет), воспроизведение и управление роликами YouTube, VK и Рутуб (в моей среде эти сайты закрыты, проверены ссылка и команды плееру), электронная книга, установка на телефон, ответы онлайн-сервисов и само имя lego.tuzy.dev в Тузи.</p>
+<h3 id="anstar-os-2">Anstar OS 2: лаунчер, пульт, магазин, помощник</h3>
+<p>Это уже не только меню, а оболочка-лаунчер, которая работает в браузере или установленном приложении (PWA). Это не прошивка и не замена Android: системные кнопки телефона она не отключает. Для телевизора и проектора откройте её в браузере на весь экран.</p>
+<p><strong>Пульт Lego.</strong> Зелёная кнопка: домой. Три раза подряд: Помощник из любого места. Долгое нажатие на зелёную: открытые программы. Левый плюс и правый плюс вместе: открытые программы. Держите правый плюс и жмите правый минус (тише) или красную (громче): громкость. Держите левый минус и жмите другую кнопку: запуск привязанного макроса. Без пульта: стрелки, Enter, Esc, F2 (программы), F4 (Помощник), PageUp и PageDown (громкость) или экранный пульт (кнопка «Экранный пульт» в меню). Громкость относится к звукам самой Anstar OS (видео, игры из магазина), системную громкость телефона сайт менять не может.</p>
+<p><strong>Меню.</strong> Пять раскладок (плитки, значки, полки, лента, список), группы (связь, видео и музыка, игры, инструменты, наши проекты, Lego и модули, система), четыре темы (Терем, Лазурь, Изумруд, Ночь), профили устройства (само, телефон, телевизор, компьютер). Тема и раскладка по умолчанию для всех задаются в серверном меню, личный выбор на устройстве сильнее.</p>
+<p><strong>Скорость.</strong> Бесконечные анимации убраны. Если устройство держит меньше 14 кадров в секунду, Anstar OS сама переключается в режим «Экономный» и говорит об этом. В режимах «Книга» и «Экономный» анимации нет совсем.</p>
+<p><strong>Первый запуск.</strong> Окно «Подключить пульт, подключить хаб, продолжить без пульта, подсказки». Показать снова: серверное меню, «Копия и редактор».</p>
+<p><strong>Серверное меню и киоск.</strong> Пин-код 12345 (вход через «Вход» или кнопку «Выход» в режиме киоска) открывает серверное меню: состояние, киоск, раскладка и тема для всех, уведомления, магазин (загрузка пакетов, ссылки-приложения), смена пин-кодов, резервная копия. Пин-код редактора 2204 остаётся. Сразу смените оба. Киоск: полный экран, возврат браузера не выводит из Anstar OS, экран не гаснет. «Всегда сверху»: в Chrome на компьютере кнопка «Поверх окон» открывает плавающую мини-панель; на телефоне такого окна нет, используйте киоск или закрепление экрана Android.</p>
+<p><strong>Студия и магазин.</strong> Плитка «Студия» (или кнопка «Студия: опубликовать своё» в магазине) это редактор приложений прямо в браузере. Режим «Один файл HTML»: вставьте код целиком (стили и скрипт внутри) или загрузите файл. Режим «Три файла»: отдельные вкладки HTML, CSS и JavaScript. Кнопки «Вставить из буфера», «Загрузить файл», «Пример», «Очистить». Вкладка «Запуск» показывает приложение в такой же изолированной рамке, как у пользователей, и шлёт в него кнопки пульта. «Сведения»: название, адрес, версия, описание, группа, цвет, значок и права. «Опубликовать» кладёт приложение в магазин (нужен вход по пин-коду редактора 2204); публикация с тем же адресом и более высокой версией обновляет приложение у всех. Вкладка «Мои приложения» открывает любое приложение магазина на правку или удаляет его. Подробное руководство с объектом <code>gor</code>, правами и примером лежит во вкладке «Руководство», на плитке «Руководство» и в файле <code>lego/store/РУКОВОДСТВО.md</code>.</p>
+<p><strong>Что в магазине.</strong> Игры: Терем-блоки, Сапёр, Кирпичи, Птаха, Пятнашки, Крестики-нолики (компьютер не ошибается), Лабиринт, Огни памяти, Ловец яблок, Бегун, Змейка Лего, а также 2048, Змейка, Память, Калькулятор, Календарь, Таймер. Все игры управляются стрелками, «Выбор» и «Назад» пульта, сохраняют рекорд, учитывают громкость и чёрно-белый режим «Книга». Ссылки-приложения: YouTube (внутри системы), VK Видео, Rutube, Яндекс Игры, Яндекс, Википедия. Внешние сайты открываются в своём окне и не принимают кнопки пульта: так устроены браузеры. Это веб-приложения, которые ставятся в систему; установочных файлов Android (APK) здесь нет, потому что собрать их в этой среде нельзя.</p>
+<p><strong>Магазин.</strong> Плитка «Магазин»: приложения ставятся в Anstar OS, обновляются по номеру версии, удаляются, получают собственную плитку в меню. Запрашиваемые права показываются перед установкой (клавиши пульта, громкость, сохранение данных, уведомления, управление хабом, речь). Приложения работают в изолированной рамке. Свой пакет: папка с <code>manifest.json</code> и <code>index.html</code>, подключите <code>/sdk.js</code> (объект <code>gor</code>), загрузите в серверном меню. Готовые примеры лежат в <code>lego/store</code>: змейка, 2048, калькулятор, таймер, календарь, память.</p>
+<p><strong>Помощник.</strong> Всегда под рукой: три раза зелёная или кнопка «Помощник». Понимает команды (открой ютуб, громче, свет красный, позвони, открой камеру, установи приложение, запусти макрос), на вопросы отвечает по памятке без сети, а с сетью на любые. Голос: кнопка «Говорить» в Chrome и Edge.</p>
+<p><strong>Макросы.</strong> Плитка «Макросы» (запись после входа 2204): шаги свет, ящик, движение, речь, громкость, нажатие кнопки, пауза, открыть программу, вложенный макрос. Запуск: плитка, голос, привязка к кнопке пульта (левый минус + кнопка).</p>
+<p><strong>Несколько хабов и модулей.</strong> В «Модулях» можно подключить несколько хабов и несколько модулей одновременно. В «Управлении» кнопка «Куда едет пульт» умеет выбрать один хаб, один модуль или все сразу.</p>
+<p><strong>Телефон и камера.</strong> «Телефон»: набор номера открывает системный звонок по SIM (<code>tel:</code>), звонки через интернет работают между двумя устройствами с открытой Anstar OS (WebRTC). «Камера» и «Разрешения»: камера, уведомления. Push на закрытое приложение требует на сервере пакет <code>pip install cryptography</code> и разрешения уведомлений на устройстве.</p>
+<p><strong>YouTube.</strong> Плитка «YouTube»: поиск и подборка, встроенный плеер, пауза и перемотка пультом, громкость. Поиск идёт через сервер (ключ YouTube Data API в настройках сервера или запасные зеркала).</p>
+<p><strong>Мост Apitor (Bluetooth).</strong> Папка <code>blebridge</code> запускается вместе с остальным в anstar3200 на порту 5510 (нужен <code>pip install bleak</code>, токен в файле <code>blebridge/token.txt</code>). В «Модулях»: «Из готового профиля», «Связь: через мост», адрес <code>http://127.0.0.1:5510</code>, токен, «Найти устройства», «Показать сервисы». Команды Apitor производитель не публикует: байты кнопок впишите сами по результатам сканирования.</p>
+<p><strong>Своя клавиатура.</strong> Обычная клавиатура телефона не показывается: нажатие на поле ввода открывает экранную клавиатуру Anstar OS (русская и английская раскладки, цифры и знаки, стереть, стрелки курсора, готово). Ею можно управлять пультом и стрелками, а с настоящей клавиатуры буквы тоже принимаются. Кнопка «Клавиатура» в меню переключает «авто, всегда своя, системная». Исключение: поле кода в Студии, где нужна системная клавиатура.</p>
+<p><strong>Помощник без набора текста.</strong> В окне Помощника есть готовые вопросы и команды, свой вопрос набирается экранной клавиатурой кнопкой «Написать свой вопрос».</p>
+<p><strong>Пульт отключился.</strong> Anstar OS сама пробует вернуть соединение три раза, потом предлагает «Подключить пульт», экранный пульт или продолжить без пульта.</p>
+<p><strong>Шесть нажатий на зелёную.</strong> В приложении-лаунчере открывают рабочий стол устройства (другой лаунчер), в браузере в режиме киоска запрашивают пин-код выхода.</p>
+<p><strong>Автоэкономия.</strong> Раньше режим «Экономный» включался сам после простоя, это была ошибка. Теперь по умолчанию не включается. Кнопка «Автоэкономия» в меню включает его, и тогда он срабатывает только если Вы пользуетесь, а экран действительно тормозит. Перевод страницы браузером отключён.</p>
+<p><strong>Лаунчер Android и работа везде.</strong> Браузер не может держать пульт в фоне и управлять другими приложениями. Для этого есть проект настоящего приложения в папке <code>android-launcher</code> (вместе с <code>.github/workflows/android.yml</code>, который собирает APK на GitHub без Android Studio). Приложение становится рабочим столом, держит пульт в фоне, управляет чужими приложениями через службу специальных возможностей (домой, назад, список программ, громкость, стрелки, выбор), показывает список приложений Android, а внешние сайты (VK, Яндекс) открывает в окне с постоянным входом в аккаунт. Порядок установки и ограничения в <code>android-launcher/README.md</code>. Проект я не собирал и не запускал: в моей среде нет Android SDK. Это не прошивка и не настоящий пульт Android TV, часть приложений не отдаёт свои элементы службе специальных возможностей.</p>
+<p><strong>Вход в аккаунты на внешних сайтах.</strong> В браузере Anstar OS открывает такие сайты в отдельной вкладке: вход в аккаунт происходит там, а Anstar OS об этом не знает и знать не может, это защита сайтов. В приложении-лаунчере сайт открывается в своём окне с постоянным входом.</p>
+<p><strong>Что не проверено.</strong> Всё проверялось тестами и браузером на сервере без интернета: настоящие хабы Lego, Apitor, звонок по SIM, push на закрытое приложение, звонки между разными сетями, YouTube и сайты VK, Рутуб, Яндекс Игры, работа приложений магазина без сети, Windows и Termux в этой среде проверить нельзя.</p>
+<h3 id="lego-boost">Умный дом: изба на телеге с Lego Boost</h3>
+<p>Файлы: <code>newyear/Новогодняя_изба.html</code> (тот же файл в портале игры: плитка «Умный дом», <code>/izba.html</code>) и <code>newyear/izba_hub.py</code> (программа для самого хаба). Страница работает без интернета и открывается в Chrome или Edge.</p>
+<p><strong>Что умеет страница.</strong> Старая русская изба на телеге, мир вокруг прокручивается. Телега: кнопки, стрелки или W A S D, пробел это стоп. Умный дом: свет, печка, дверь, охрана, автоматика, сцены. <strong>Рычаг расстояния</strong> (ползунок; с настоящим хабом его заменяет рука у датчика): три ступени. Ближе первой ступени загораются окна, второй включается бегущая гирлянда, третьей идёт радуга и салют, а музыка с каждой ступенью громче. <strong>Цветные кубики</strong> меняют сцену и фон вместе с музыкой: красный выключает всё («вырубается»), зелёный даёт траву (зелёная дерновая крыша, луг с цветами, весёлая дорожка), синий лёд с северным сиянием, жёлтый рассвет, белый праздник с конфетти; соответствие меняется в настройках. <strong>Фонарик</strong>: отдельная кнопка и индикатор; если держать руку у самого датчика около полутора секунд, фонарик включается, ещё раз подержать выключается; луч света падает на дом. <strong>Пасхалка</strong>: кнопка или три взмаха рукой у датчика, на коньке крыши попеременно горят красная и синяя лампы, экран и светодиод хаба мигают красным и синим, играет сирена. <strong>Музыка</strong> синтезируется прямо в браузере (пять дорожек: ночь, трава, лёд, рассвет, праздник), интернет и файлы не нужны; включается кнопкой «Звук». «Настройки датчика»: пороги ступеней, удержание, соответствие кубиков сценам; сохраняются в браузере.</p>
+<p><strong>Ящик с пасхалкой.</strong> На снегу справа от избы стоит деревянный ящик с красным бантом. Нажмите на него: крышка откроется, из ящика выедет полицейская машина с красно-синей мигалкой, проедет перед избой и вернётся в ящик; экран, лампы на коньке и светодиод хаба мигают красным и синим, играет сирена. Тот же показ запускают кнопка «Пасхалка» и три взмаха рукой у датчика. Если к хабу подключён третий мотор (в настройках можно выбрать порт или отключить), он физически открывает крышку настоящего ящика на заданный угол и закрывает её в конце показа; два первых мотора остаются колёсами. Светодиод самого датчика цвета и расстояния тоже мигает красным и синим, а когда включён фонарик, горит белым; пока он занят подсветкой, датчик не измеряет расстояние и цвет.</p>
+<p><strong>Пульт от поезда (Powered Up, 88010).</strong> Кнопка «Подключить пульт» ищет пульт по Bluetooth в Chrome или Edge (работает и на Android). Семь кнопок: левые и правые плюс, минус и красная, зелёная посередине. Для каждой в настройках выбирается своё действие: вперёд, назад, влево, вправо, стоп, фонарик, следующая сцена, пасхалка, салют, гирлянда, свет, печка, дверь, желание, звук. Кнопки движения работают, пока их держат. Светодиод пульта повторяет цвет сцены. Без пульта то же самое делает «Экранный пульт» на телефоне. Для программы на самом хабе (Pybricks) раскладка попадает в скачанный файл, и пульт подключается к хабу напрямую; там работают вперёд, назад, влево, вправо, стоп, фонарик, сцена и пасхалка.</p>
+<p><strong>Меню на хабе без телефона.</strong> В программе хаба есть меню без экрана: цвет огня хаба и огня пульта показывает выбранный пункт. Откройте его долгим нажатием кнопки хаба (или кнопкой пульта, которой назначено «Меню на хабе», по умолчанию зелёной). Короткое нажатие кнопки хаба листает пункты, долгое выбирает; на пульте плюс и минус листают, зелёная или красная кнопка выбирает. Пункты: сцены (трава, лёд, рассвет, праздник, ночь, выкл), фонарик, пасхалка и «Направление», которое разворачивает мотор в другую сторону. В режиме меню пульт служит экраном выбора. Программа отключает остановку по кнопке хаба, поэтому её останавливают из Pybricks Code, а хаб выключается долгим нажатием.</p>
+<p><strong>Окно Termux:GUI (anstar3200).</strong> Карточка «Пульт Lego Boost» нарисована как пульт: слева и справа плюс, стоп и минус, зелёная кнопка отдельно. Касание по кнопке меняет её действие, ниже включается мотор крышки и меняется угол, а «Сохранить программу хаба» записывает izba_hub.py в папку newyear и в загрузки телефона. Termux не умеет подключаться к хабу по Bluetooth, поэтому окно только готовит программу; в хаб её загружают через Pybricks Code в Chrome. Страница избы в окне не упоминается, она открывается как раньше из плитки «Умный дом» на сайте TermuxGUI и подстраивается под телефон: панели открываются кнопками «Телега и датчик» и «Дом».</p>
+<p><strong>Если хаб или пульт не подключаются.</strong> Подключение идёт только через Chrome или Edge и только по адресу 127.0.0.1 на том же телефоне, по https или из файла; по обычному адресу в сети (например, 192.168...) браузер запрещает Bluetooth. Кнопка «Подключить хаб и пульт» в окне Termux:GUI открывает страницу по адресу 127.0.0.1. На Android включите Bluetooth и геолокацию, разрешите Chrome поиск устройств рядом, включите хаб (мигает белый огонь) и для пульта нажмите зелёную кнопку. Хаб с прошивкой Pybricks страница не видит, это другой протокол: там работает программа izba_hub.py и пульт подключается к хабу напрямую. Из самого Termux подключиться к хабу нельзя: у него нет доступа к Bluetooth-устройствам.</p>
+<p><strong>Можно ли перепрошить хаб.</strong> Да, но только на Pybricks: прошивка ставится через веб-установщик в Chrome по Bluetooth или USB, один раз нужен интернет, заводскую прошивку LEGO можно вернуть обратно. У хаба нет Wi-Fi, динамика и экрана: музыка и картинка всегда идут из браузера, а на самом хабе выполняются логика, моторы, огни и пульт. Всё это не проверено на настоящем Lego: проверены страница с имитацией Bluetooth и программа хаба на заглушках. Ещё в сцене: снеговик кланяется по нажатию, кот в освещённом окне мяукает.</p>
+<p><strong>Подключение хаба по Bluetooth</strong> («Подключить Lego»; Chrome или Edge на компьютере или Android, без интернета). Два мотора везут телегу (если едет задом наперёд, «Реверс моторов»), светодиод хаба повторяет цвет сцены и ступени. Датчик цвета и расстояния в режиме «авто» переключается между цветом и расстоянием сам.</p>
+<p><strong>Программа на самом хабе, без телефона.</strong> Штатная прошивка Boost не умеет хранить и запускать программы, поэтому «модуль сам отвечает» возможно только с прошивкой Pybricks (pybricks.com): один раз ставится через их веб-установщик (нужен интернет и Chrome), после этого стандартное приложение Lego с этим хабом не работает, пока не вернуть оригинальную прошивку. Дальше в «Настройках датчика» нажмите «Скачать программу для хаба», откройте файл <code>izba_hub.py</code> в редакторе Pybricks, загрузите на хаб и запустите: хаб сам читает датчик, по ступеням крутит мотор (быстрее, чем ближе), красит свой светодиод по ступени и кубику, включает фонарик датчика удержанием, три взмаха запускают пасхалку. Телефон нужен только чтобы изменить настройки и загрузить новую программу. Датчик и мотор программа находит по портам сама.</p>
+<p><strong>Чего нет.</strong> У хаба Boost нет динамика и экрана (лица нарисовать негде), поэтому музыка и картинка идут из страницы на компьютере или телефоне; на хабе только огни и мотор. Логина и пароля в этой части нет. Страница проверена в браузере с виртуальным рычагом, программа хаба проверена на имитации библиотеки Pybricks (ступени, фонарик, кубики, пасхалка), на настоящем железе ничего не проверялось.</p>
+<h3 id="_16">База данных сервера игры</h3>
+<p>Файл <code>termuxgui/server/dbtools.py</code>: настройки каждого соединения (WAL, внешние ключи, ожидание блокировки), версии схемы и миграции (<code>PRAGMA user_version</code>), дополнительные индексы под запросы рекордов, журнала, сессий и банов, проверка целостности при запуске с автоматическим восстановлением из последней целой копии, ежесуточные копии в <code>data/backups</code> (хранятся семь), ежечасная уборка просроченных сессий и банов и журнала старше 90 дней. Это усиление существующей базы SQLite, а не полная замена сервера.</p>
+<hr />
+<h2 id="8">8. Боты</h2>
+<p><strong>Telegram.</strong> Бот работает через long polling: ему не нужен домен. @BotFather, <code>/newbot</code>, токен; для платежей Хин-мира подключите провайдера (<code>/mybots</code>, Payments). Токен впишите в панель запуска или в <code>.env</code> (<code>HIN_BOT_TOKEN</code>, <code>RKSH_BOT_TOKEN</code>). На VPS бот входит в compose: <code>docker compose --profile bot up -d</code> при заполненных <code>*_BOT_TOKEN</code>, <code>*_BOT_KEY</code>, <code>*_BOT_USERNAME</code>.</p>
+<p><strong>Telegram заблокирован.</strong> Если пишет «Нет связи с Telegram», «таймаут» или «Прокси не отвечает»: включите VPN на этом устройстве; впишите прокси (<code>http://адрес:порт</code> или <code>socks5://адрес:порт</code>, для socks <code>pip install pysocks</code>) в поле «Прокси» панели или в <code>TG_PROXY</code>; задайте «Зеркало API» (обратный прокси или Cloudflare Worker); либо запустите бота на VPS в стране, где Telegram доступен. Кнопка «Проверить связь» различает неверный токен, отсутствие связи и неработающий прокси.</p>
+<p><strong>Max.</strong> Токен бота Max вписывается в панель запуска или в <code>HIN_MAX_TOKEN</code>, <code>RKSH_MAX_TOKEN</code>. Хин-мир: <code>/register</code>, <code>/link КОД</code>, <code>/balance</code>, <code>/support</code>; РКШ: <code>/login</code>, <code>/me</code>, <code>/schedule</code>, <code>/homework</code>, <code>/news</code> и уведомления. Код написан по описанию Max Bot API; реальный сервис из моей среды недоступен, бот проверен только на подставном сервере.</p>
+<hr />
+<h2 id="9">9. Где запускать</h2>
+<p><strong>Свой компьютер или телефон.</strong> Другие устройства в той же Wi-Fi сети открывают <code>http://АДРЕС:ПОРТ</code>. С другого устройства нельзя использовать <code>127.0.0.1</code>. Если не открывается: брандмауэр Windows (разрешите Python в частных сетях или запустите <code>Открыть_доступ_по_WiFi.bat</code> от администратора), изоляция клиентов в гостевой сети роутера, разные подсети (первые три числа адреса должны совпадать). Быстрая проверка: откройте адрес на самом компьютере; если и там не работает, виноват адрес.</p>
+<p><strong>Termux (Android).</strong> Termux ставьте из F-Droid. <code>bash termux/install.sh</code> один раз, затем <code>bash termux/start.sh</code> (сервер и бот). Держите проект в домашней папке Termux, не в <code>/sdcard</code>. Включите <code>termux-wake-lock</code> и отключите экономию батареи. Мобильный интернет обычно не пускает входящие подключения: нужен туннель (раздел 2).</p>
+<p><strong>VPS с доменом.</strong> Любой Linux VPS от 512 МБ и запись A домена. Установите Docker (<code>curl -fsSL https://get.docker.com | sh</code>), <code>git clone</code> репозитория, <code>cp .env.example .env</code> и заполните: <code>RKSH_DOMAIN</code>, <code>RKSH_SECRET</code> (32+ символа; сохраните отдельно, без неё старые сообщения не прочесть), <code>RKSH_ADMIN_LOGIN</code>, <code>RKSH_ADMIN_PASSWORD</code> (от 12 символов), <code>RKSH_TZ</code> (для Омска <code>Asia/Omsk</code>). <code>docker compose up -d</code>; Caddy выпустит сертификат. Для Хин-мира переменные <code>HIN_*</code>. Оба проекта на одном VPS: каждому нужен свой домен или поддомен.</p>
+<p><strong>VPS без домена.</strong> <code>docker compose -f docker-compose.ip.yml up -d</code>, откройте порт (<code>sudo ufw allow 8080/tcp</code>; РКШ слушает 8080, Хин-мир 8081, свой порт в <code>PUBLIC_PORT</code>). Адрес <code>http://IP:8080</code>. Без домена нет шифрования канала, микрофона и установки как приложения; позже можно перейти на домен без потери данных (том <code>/data</code> тот же).</p>
+<p><strong>Бесплатные хостинги.</strong> В репозиториях есть <code>render.yaml</code> и <code>fly.toml</code>. Условия тарифов меняются: часто нужен диск для базы, сервис засыпает без запросов.</p>
+<p><strong>GitHub и автообновление.</strong> Создайте репозитории <code>rksh</code> и <code>hin-world</code> и загрузите папки (<code>git init</code>, <code>git add .</code>, <code>git commit</code>, <code>git remote add origin ...</code>, <code>git push -u origin main</code>). Для обновления сервера по push в Settings, Secrets and variables, Actions задайте <code>DEPLOY_TARGET</code> (<code>vps</code> или <code>fly</code>) и секреты <code>VPS_HOST</code>, <code>VPS_USER</code>, <code>VPS_SSH_KEY</code>; на VPS проект лежит в <code>~/rksh</code> или <code>~/hin-world</code>.</p>
+<hr />
+<h2 id="10">10. Сборка приложений</h2>
+<ul>
+<li><strong>Сайт как приложение</strong> (проще всего): в Chrome меню, «Добавить на главный экран».</li>
+<li><strong>Android через GitHub:</strong> в репозитории переменная <code>RKSH_SERVER_URL</code> (для Хин-мира <code>HIN_SERVER_URL</code>), затем Actions, «Сборка приложений Android», Run workflow. Через 5–10 минут в Artifacts: у РКШ три APK (ученик, учитель, админ), у Хин-мира <code>HinWorld.apk</code>. Тег <code>v1.0</code> кладёт их в Releases. Адрес из букв получает https, из цифр или с портом получает http.</li>
+<li><strong>Android на ПК:</strong> нужны JDK 17, Android SDK (<code>ANDROID_HOME</code>), Gradle 8.7; РКШ <code>build_apk_all.bat https://адрес</code>, Хин-мир <code>build_apk.bat https://адрес</code>; файлы в папке <code>out</code>. Запасной путь: папка <code>android</code> в Android Studio.</li>
+<li><strong>Android с телефона:</strong> <code>bash termux/build_apk.sh https://адрес</code> собирает на GitHub Actions и скачивает файл (один раз <code>termux-setup-storage</code>). Полностью на телефоне: <code>bash termux/build_apk_local.sh https://адрес</code> (для РКШ добавьте <code>student</code>, <code>teacher</code> или <code>admin</code>), около 3 ГБ места и 15–40 минут. Эти скрипты на настоящем телефоне я не проверял.</li>
+<li><strong>Windows:</strong> <code>rksh/desktop/build_pc_apps.bat</code> (три приложения), <code>build_manager.bat</code> (менеджеры серверов у обоих проектов), <code>hin-world/desktop/build_exe.bat</code> (клиент Хин-мира). Приложения открывают окно Edge или Chrome; адрес спрашивают один раз (смена: ключ <code>--change</code>). SmartScreen может показать «Неизвестный издатель»: «Подробнее», «Выполнить в любом случае».</li>
+<li>Менеджер Windows запускает сервер кнопкой, показывает адреса в Wi-Fi и из интернета, создаёт администратора и управляет ботом; «Из интернета» сработает только с пробросом порта и белым адресом провайдера.</li>
+</ul>
+<hr />
+<h2 id="11">11. Безопасность, копии, обновления</h2>
+<ul>
+<li>Автоматический обход маршрутов Хин-мира и РКШ (без входа, с чужой ролью, с некорректными данными, с подстановкой SQL) ошибок и обхода прав не нашёл. Запросы к базе параметризованы, страницы не используют <code>innerHTML</code>, действует строгая CSP и заголовки безопасности (HSTS при https). Загрузки проверяются по содержимому. Пароли хранятся хешем scrypt, вход ограничен по адресу и логину. Хин-мир, РКШ, «Проверка» и панель защищены от перегрузки (лимит запросов, временный бан; <code>SHIELD_LIMIT</code>). Это автоматическая проверка, а не независимый аудит.</li>
+<li>Чек-лист: пароль администратора от 12 символов и уникальный; <code>*_SECRET</code> хранится в двух местах; <code>.env</code> не попал в GitHub; пароль панели anstar3200 сменён; временные адреса не раздаются посторонним; регулярная копия.</li>
+<li>Копии: вкладка «Копия» Хин-мира и кабинет администратора РКШ скачивают zip с базой. В Docker копируйте том <code>/data</code> (имя тома смотрите в <code>docker volume ls</code>). Секрет храните отдельно от копий.</li>
+<li>Обновление: на VPS <code>git pull &amp;&amp; docker compose up -d --build</code>, база сохраняется, столбцы добавляются сами. Папку <code>data</code> при замене программ сохраняйте.</li>
+</ul>
+<hr />
+<h2 id="12-">12. Если что-то не работает</h2>
+<table>
+<thead>
+<tr>
+<th>Симптом</th>
+<th>Что делать</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Сайт не открывается по домену</td>
+<td>запись A, порты 80 и 443, <code>docker compose logs caddy</code></td>
+</tr>
+<tr>
+<td>«Нет связи с сервером» в приложении</td>
+<td>адрес должен начинаться с <code>https://</code>; проверьте, что сервер работает</td>
+</tr>
+<tr>
+<td>Не входит администратор</td>
+<td>пароль короче 12 символов (Docker): смотрите <code>docker compose logs server</code>; по умолчанию через <code>run.py</code> <code>admin</code> / <code>admin12345</code></td>
+</tr>
+<tr>
+<td>Сообщения нечитаемы после переезда</td>
+<td>другая <code>*_SECRET</code>; верните прежнюю фразу</td>
+</tr>
+<tr>
+<td>Бот молчит</td>
+<td>токен не тот или бот не запущен; Telegram заблокирован (раздел 8)</td>
+</tr>
+<tr>
+<td>Keeper в Termux зависает после меню</td>
+<td>обновите keeper.py (ввод без потоков, разбор адресов с ограничением по времени); видны шаги «Запускаю сайты», «Поднимаю панель»; на каком шаге остановился, то и пришлите</td>
+</tr>
+<tr>
+<td>Keeper после меню туннеля ничего не пишет</td>
+<td>обновите keeper.py (ввод больше не блокирует консоль); если пусто, запустите <code>python keeper.py --plain</code> и пришлите текст ошибки</td>
+</tr>
+<tr>
+<td>Нет внешнего адреса</td>
+<td>нет <code>ssh</code>, <code>cloudflared</code> или <code>tuzy</code>; выберите другой способ (раздел 2), смотрите <code>logs/keeper.log</code></td>
+</tr>
+<tr>
+<td>Микрофон, камера, Lego не работают</td>
+<td>нужен https или localhost; по <code>http://IP</code> браузер не разрешит</td>
+</tr>
+<tr>
+<td>Помощник в инструкции не отвечает на вопросы вне текста</td>
+<td>нужен интернет: кнопка «Онлайн» в окне Помощника; без неё ответы берутся только из инструкции</td>
+</tr>
+<tr>
+<td>Старый дизайн</td>
+<td>кэш, см. раздел 4 «Оформление»</td>
+</tr>
+<tr>
+<td>Телефон не видит компьютер</td>
+<td>раздел 9, «Свой компьютер»</td>
+</tr>
+<tr>
+<td>Сборка APK падает</td>
+<td>проверьте переменную с адресом сервера и лог шага «Сборка»</td>
+</tr>
+<tr>
+<td>Приложение для ПК не открывает окно</td>
+<td>поставьте Edge или Chrome</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="13">13. Ограничения</h2>
+<ul>
+<li>Push-уведомлений Android нет: уведомления приходят, пока приложение открыто, или через бота.</li>
+<li>APK подписаны отладочным ключом; для магазинов нужна своя подпись.</li>
+<li>Вид оружия (ракета, веер) в онлайне виден только стреляющему; для полноценной поддержки нужно менять правила сервера.</li>
+<li>Со Serveo, Pinggy, ngrok, Max, настоящими хабами Lego, настоящим телефоном и игроками по интернету работа не проверялась (подробности в разделах 2, 7 и 8).</li>
+<li>Модерация Хин-мира основана на списках слов; проверки заездов Anmed games только отмечают подозрения, решение за администратором.</li>
+</ul>
+<p>AnstarPrograms</p></main></div><script>
+(function(){var q=document.getElementById("q"),m=document.getElementById("main");var hs=[].slice.call(m.querySelectorAll("h2"));
+hs.forEach(function(h){var s=document.createElement("section");h.parentNode.insertBefore(s,h);var n=h;while(n&&!(n!==h&&n.tagName==="H2")){var nx=n.nextSibling;s.appendChild(n);n=nx;}});
+q.addEventListener("input",function(){var v=q.value.toLowerCase().trim();[].forEach.call(m.querySelectorAll("section"),function(s){s.classList.toggle("hide",!!v&&s.textContent.toLowerCase().indexOf(v)<0)});
+[].forEach.call(document.querySelectorAll("#nav a"),function(a){var s=document.getElementById(a.getAttribute("href").slice(1));a.style.display=!v||(s&&!s.parentNode.classList.contains("hide"))?"":"none"})});})();
+
+(function(){
+var main=document.getElementById("main");
+var EN="qwertyuiop[]asdfghjkl;'zxcvbnm,.",RU="йцукенгшщзхъфывапролджэячсмитьбю";
+function fixLayout(s){var l=0,r=0;for(var i=0;i<s.length;i++){if(EN.indexOf(s[i].toLowerCase())>=0)l++;else if(RU.indexOf(s[i].toLowerCase())>=0)r++;}
+ if(l>r&&l>2)return s.replace(/./g,function(c){var i=EN.indexOf(c.toLowerCase());return i>=0?RU[i]:c});return s;}
+var SYN={"тоннел":"туннел","тунел":"туннел","туннел":"туннел","ссылк":"адрес","url":"адрес","домен":"домен","логин":"пароль","парол":"пароль","password":"пароль","админ":"админ","вход":"пароль",
+"запуст":"запуск","старт":"запуск","включ":"запуск","установ":"запуск","сломал":"ошибк","упал":"ошибк","работ":"работа","микроф":"микроф","голос":"микроф","камер":"микроф","игр":"гонк","гонок":"гонк","машин":"гонк","оруж":"оруж","автомат":"оруж","пушк":"оруж","ракет":"оруж","энерг":"оруж","нитр":"нитро","блок":"бан","забан":"бан","бан":"бан","читер":"проверк","античит":"проверк","лего":"lego","lego":"lego","выбор":"выбор","собра":"сборка","сборк":"сборка","собир":"сборка","выбра":"выбор","servio":"serveo","servi":"serveo","serve":"serveo","запуск":"запуск","работа":"работа","сервио":"serveo","ngrok":"ngrok","нгрок":"ngrok","пингги":"pinggy","apk":"apk","андроид":"apk","приложен":"apk","телеф":"termux","термукс":"termux","termux":"termux","резерв":"копия","бэкап":"копия","копи":"копия","бот":"бот","телеграм":"telegram","telegram":"telegram"};
+function stem(w){w=w.toLowerCase().replace(/ё/g,"е");for(var k in SYN){if(w.indexOf(k)===0)return SYN[k];}return w.length>6?w.slice(0,6):(w.length===6?w.slice(0,5):w);}
+var STOP={"как":1,"что":1,"где":1,"для":1,"или":1,"это":1,"при":1,"мне":1,"надо":1,"нужно":1,"можно":1,"если":1,"есть":1,"так":1,"ли":1,"не":1,"на":1,"в":1,"и":1,"с":1,"по":1,"к":1,"у":1,"из":1,"от":1,"до":1,"что-то":1,"сразу":1,"все":1,"всё":1,"какие":1,"какой":1,"какая":1,"делать":1,"сделать":1};
+function toks(s){return (s.toLowerCase().match(/[a-zа-яё0-9_.-]+/g)||[]).filter(function(w){return w.length>1&&!STOP[w]}).map(stem)}
+var blocks=[],df={};
+[].forEach.call(main.querySelectorAll("section"),function(sec){var h=sec.querySelector("h2");if(!h)return;var title=h.textContent;
+ [].forEach.call(sec.querySelectorAll("p,li,tr,pre"),function(el){if(el.tagName==="P"&&el.closest("li"))return;var tx=el.textContent.replace(/\s+/g," ").trim();if(tx.length<25)return;var sub="",pv=el;while(pv){pv=pv.previousElementSibling||(pv.parentNode&&pv.parentNode!==sec?pv.parentNode:null);if(pv&&pv.tagName==="H3"){sub=pv.textContent;break}if(pv&&pv.tagName==="H2")break}
+  var tk=toks(title+" "+sub+" "+sub+" "+tx),seen={};tk.forEach(function(w){seen[w]=(seen[w]||0)+1});blocks.push({sec:sec,id:h.id,title:title,el:el,text:tx,tf:seen,tt:toks(title+" "+sub),sub:sub});for(var w in seen)df[w]=(df[w]||0)+1;});});
+var N=blocks.length||1;
+function search(q){var a=search1(q),f=fixLayout(q);if(!a.length&&f!==q){var b=search1(f);if(b.length&&(!a.length||b[0].s>a[0].s))return b}return a}
+function search1(q){var qt=toks(q);if(!qt.length)return[];var uq=[];qt.forEach(function(w){if(uq.indexOf(w)<0)uq.push(w)});
+ var res=blocks.map(function(b){var s=0,hit=0;uq.forEach(function(w){var f=b.tf[w];if(f){hit++;s+=(1+Math.log(f))*Math.log(1+N/(df[w]||1))}else{for(var k in b.tf){if(k.length>3&&w.length>3&&(k.indexOf(w)===0||w.indexOf(k)===0)){hit+=.5;s+=.4*Math.log(1+N/(df[k]||1));break}}}
+  if(b.tt.indexOf(w)>=0)s+=1.8});
+  return{b:b,s:s*(hit/uq.length)}}).filter(function(r){return r.s>0}).sort(function(a,b){return b.s-a.s});return res}
+function esc(s){return s.replace(/[&<>]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;"}[c]})}
+function trim(s,n){return s.length>n?s.slice(0,n-1).replace(/\s+\S*$/,"")+"…":s}
+function go(id,txt){var h=document.getElementById(id);if(!h)return;var sec=h.parentNode;sec.classList.remove("hide");sec.scrollIntoView({behavior:"smooth",block:"start"});sec.classList.remove("flash");void sec.offsetWidth;sec.classList.add("flash")}
+var fab=document.createElement("button");fab.className="hb";fab.type="button";fab.innerHTML='<i>?</i>Помощник';document.body.appendChild(fab);
+var P=document.createElement("div");P.className="hp g";P.innerHTML='<div class="hh"><b>Помощник<small><span class="dot" id="hdot"></span><span id="hst"></span></small></b><button type="button" id="hon" title="Онлайн: вопрос отправляется на бесплатный текстовый сервис. Офлайн: ответ только из этой инструкции.">Онлайн</button><button type="button" id="hnew" title="Начать заново">Заново</button><button type="button" id="hx" aria-label="Закрыть">×</button></div><div class="hl" id="hl"></div><div class="hc" id="hc"></div><form class="hf"><input id="hi" autocomplete="off" placeholder="Спросите о чём угодно" aria-label="Вопрос"><button id="hs">Спросить</button></form>';
+document.body.appendChild(P);
+var L=P.querySelector("#hl"),C=P.querySelector("#hc"),I=P.querySelector("#hi"),BT=P.querySelector("#hs"),ON=P.querySelector("#hon"),ST=P.querySelector("#hst"),DOT=P.querySelector("#hdot");
+var online=true;try{online=localStorage.getItem("hp_online")!=="0"}catch(e){}
+var hist=[],busy=false,lastQ="",fails=0;
+function setMode(){ON.textContent=online?"Онлайн":"Офлайн";ST.textContent=online?"Отвечает на любые вопросы, нужен интернет":"Ответы только из инструкции";DOT.className="dot"+(online?"":" off");try{localStorage.setItem("hp_online",online?"1":"0")}catch(e){}}
+function add(cls,html){var d=document.createElement("div");d.className="hm "+cls;d.innerHTML=html;L.appendChild(d);L.scrollTop=L.scrollHeight;return d}
+function fmt(t){t=esc(t.replace(/\r/g,"")).replace(/\*\*([^*]+)\*\*/g,"<b>$1</b>").replace(/`([^`]+)`/g,"<code>$1</code>");
+ var out=[],list=null,ord=false;t.split("\n").forEach(function(ln){var m=/^\s*(\d+)[.)]\s+(.*)/.exec(ln),u=/^\s*[-*•]\s+(.*)/.exec(ln);
+  if(m||u){var o=!!m;if(list&&ord!==o){out.push(ord?"</ol>":"</ul>");list=null}if(!list){out.push(o?"<ol>":"<ul>");list=1;ord=o}out.push("<li>"+(m?m[2]:u[1])+"</li>")}
+  else{if(list){out.push(ord?"</ol>":"</ul>");list=null}if(ln.trim())out.push("<p>"+ln+"</p>")}});
+ if(list)out.push(ord?"</ol>":"</ul>");return out.join("")}
+function plain(el){return el.getAttribute("data-t")||el.textContent}
+function actions(box,q,srcs,text){var bar=document.createElement("div");bar.className="bar";
+ srcs.forEach(function(b){var a=document.createElement("a");a.textContent=b.title;a.href="#"+b.id;a.addEventListener("click",function(e){e.preventDefault();go(b.id);if(innerWidth<820)P.classList.remove("open")});bar.appendChild(a)});
+ function btn(t,f){var x=document.createElement("button");x.type="button";x.textContent=t;x.addEventListener("click",function(){f(x)});bar.appendChild(x)}
+ btn("Копировать",function(x){var done=function(){x.textContent="Скопировано";setTimeout(function(){x.textContent="Копировать"},1400)};try{navigator.clipboard.writeText(text).then(done,done)}catch(e){done()}});
+ btn("Подробнее",function(){ask("Объясни подробнее и по шагам: "+q,"Подробнее: "+q)});
+ btn("Короче",function(){ask("Ответь одной-двумя фразами: "+q,"Короче: "+q)});
+ box.appendChild(bar)}
+function offline(q,note){var r=search(q);
+ if(!r.length||r[0].s<1.2)return{text:"В инструкции такого нет."+(note||""),srcs:[],none:1};
+ var top=r[0],extra=[];for(var i=1;i<r.length&&extra.length<2;i++){var b=r[i].b;if(b===top.b||r[i].s<top.s*.55||b.text.indexOf(top.b.text.slice(0,40))>=0)continue;extra.push(b)}
+ var text=trim(top.b.text,420);extra.forEach(function(b){text+="\n\n"+trim(b.text,260)});
+ var used={},srcs=[];[top.b].concat(extra).forEach(function(b){if(!used[b.id]){used[b.id]=1;srcs.push(b)}});return{text:text,srcs:srcs}}
+var EP=[{u:"https://text.pollinations.ai/openai",m:"openai-fast"},{u:"https://api.llm7.io/v1/chat/completions",m:"gpt-4o-mini-2024-07-18"}];
+function ctxFor(q){var r=search(q).slice(0,4);return{blocks:r.map(function(x){return x.b}),text:r.map(function(x){return"["+x.b.title+"] "+trim(x.b.text,600)}).join("\n")}}
+function call(ep,msgs,ms){return new Promise(function(ok,bad){var ac=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(ac)ac.abort();bad(new Error("timeout"))},ms);
+ fetch(ep.u,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:ep.m,messages:msgs,temperature:.3,max_tokens:700}),signal:ac?ac.signal:undefined}).then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.json()}).then(function(j){clearTimeout(tm);var t=j&&j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content;if(!t)throw new Error("empty");ok(String(t).trim())}).catch(function(e){clearTimeout(tm);bad(e)})})}
+function online1(q,ctx){var sys="Ты Помощник по программам AnstarPrograms (Хин-мир, РКШ, Anmed games, anstar3200, Termux, туннели, игра). Отвечай по-русски, коротко и по шагам, без эмодзи. Сначала опирайся на контекст из инструкции ниже. Если там нет ответа, ответь по общим знаниям и честно скажи, что в инструкции этого нет. Не выдумывай названия кнопок и команд.\n\nКонтекст из инструкции:\n"+(ctx.text||"(ничего не найдено)");
+ var msgs=[{role:"system",content:sys}].concat(hist.slice(-6)).concat([{role:"user",content:q}]);
+ var i=0;return new Promise(function(ok,bad){(function next(){if(i>=EP.length)return bad(new Error("all"));call(EP[i++],msgs,16000).then(ok,next)})()})}
+function ask(q,shown){if(busy||!q)return;busy=true;BT.disabled=true;lastQ=q;add("u",esc(shown||q));
+ var base=(shown||q).replace(/^(Подробнее|Короче): /,"");
+ var wait=add("a",'<span class="typing"><i></i><i></i><i></i></span>');
+ function done(text,srcs,lbl){wait.innerHTML=fmt(text)+(lbl?'<div class="lbl">'+lbl+'</div>':"");wait.setAttribute("data-t",text);actions(wait,base,srcs,text);hist.push({role:"user",content:q},{role:"assistant",content:text});L.scrollTop=L.scrollHeight;busy=false;BT.disabled=false;I.focus();follow(srcs)}
+ var ctx=ctxFor(base);
+ if(!online){var o=offline(base,"\nПопробуйте другими словами или включите онлайн.");return done(o.text,o.srcs,o.none?"":"Ответ из инструкции")}
+ online1(q,ctx).then(function(t){done(t,ctx.blocks.filter(function(b,i,a){return a.findIndex(function(x){return x.id===b.id})===i}).slice(0,3),"")},function(){fails++;if(fails>=2){online=false;setMode()}var o=offline(base);done(o.text+(o.none?"\n\nИнтернет-сервис сейчас не ответил, поэтому ответить могу только по тексту инструкции.":""),o.srcs,"Сервис не отвечает"+(fails>=2?", переключился на офлайн":"")+". Ответ из инструкции.")})}
+function follow(srcs){}
+var GUIDE=[
+["Скачать и распаковать","Скачайте архив AnstarPrograms и распакуйте его в обычную папку, например на рабочий стол. Не запускайте файлы из архива, не распаковав.","распаковать архив"],
+["Запустить","Windows: двойной щелчок по `Запуск_anstar3200.bat`. Он сам докачает Python и cloudflared, если их нет. Termux, Linux, macOS: `python keeper.py`.","как запустить всё сразу"],
+["Выбрать туннель","В окне выберите способ внешнего адреса. Если адрес не появился за минуту, нажмите «Новый адрес» или выберите другой способ: Serveo, Pinggy, localhost.run, Cloudflare.","как выбрать туннель при запуске"],
+["Войти в панель","Откройте `http://АДРЕС:8099`. Логин `Anmed`, пароль `Admin12345`. Сразу смените пароль в панели.","пароль панели anstar3200 по умолчанию"],
+["Открыть сайты и игру","В панели у каждого сайта есть адрес. Хин-мир и РКШ: администратор `admin` / `admin12345`. Игра Anmed games открывается по адресу `/race`.","Anmed games"],
+["Играть","Руль: джойстик или A и D, газ включён сам, Нитро ускоряет, на трамплине крутите джойстик. Подсказки появляются по ходу заезда, их можно отключить в паузе.","управление в игре"],
+["Если что-то не так","Откройте раздел «Если что-то не работает». Игра тормозит: пауза, «Графика», «Низкое». Нет адреса: другой туннель. Нет звука: нажмите любую кнопку на странице.","если что-то не работает"]];
+var gi=0;
+function guideStep(i){gi=Math.max(0,Math.min(GUIDE.length-1,i));var g=GUIDE[gi];
+ var box=add("a","<p><b>Шаг "+(gi+1)+" из "+GUIDE.length+". "+esc(g[0])+"</b></p>"+fmt(g[1]));
+ var bar=document.createElement("div");bar.className="bar";
+ function btn(t,f){var x=document.createElement("button");x.type="button";x.textContent=t;x.addEventListener("click",f);bar.appendChild(x)}
+ if(gi>0)btn("Назад",function(){guideStep(gi-1)});
+ if(gi<GUIDE.length-1)btn("Дальше",function(){guideStep(gi+1)});
+ btn("Подробнее",function(){var o=offline(g[2]);var d=add("a",fmt(o.text));if(o.srcs.length)actions(d,g[2],o.srcs,o.text)});
+ btn("Начать сначала",function(){guideStep(0)});
+ box.appendChild(bar)}
+var SUG=["Путь от А до Я","Как запустить всё сразу","Пароль панели по умолчанию","Как выбрать туннель","Нет внешнего адреса","Не работает микрофон","Виды оружия и энергия","Как работает бан и проверки","Как подключить свой домен","Как подключить Lego","Как сделать резервную копию","Игра тормозит, что делать","Как установить на телефон"];
+SUG.forEach(function(x){var b=document.createElement("button");b.type="button";b.textContent=x;b.addEventListener("click",function(){if(x==="Путь от А до Я"){add("u",esc(x));guideStep(0)}else ask(x)});C.appendChild(b)});
+function answer(q){ask(q)}
+P.querySelector("form").addEventListener("submit",function(e){e.preventDefault();var v=I.value.trim();if(!v)return;I.value="";ask(v)});
+function hello(){L.innerHTML="";hist=[];add("a","<p>Здравствуйте. Спросите о чём угодно: как запустить, настроить, исправить. Сначала я смотрю в инструкцию, потом при наличии интернета отвечаю на любой вопрос.</p><p>Не знаете, с чего начать? Нажмите «Путь от А до Я»: проведу по шагам от запуска до игры.</p>")}
+ON.addEventListener("click",function(){online=!online;setMode()});
+P.querySelector("#hnew").addEventListener("click",function(){if(!busy)hello()});
+function closeP(){P.classList.remove("open");fab.style.display=""}
+P.querySelector("#hx").addEventListener("click",closeP);
+fab.addEventListener("click",function(){P.classList.add("open");fab.style.display="none";if(!L.children.length)hello();setTimeout(function(){I.focus()},50)});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&P.classList.contains("open"))closeP()});
+setMode();
+window.__help={search:search,answer:answer,ask:ask,n:blocks.length};
+})();
+</script></body></html>
